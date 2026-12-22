@@ -184,6 +184,8 @@ func (p *plan) addInstruction(instruction *applyinator.OneTimeInstruction, err e
 		return err
 	}
 
+	// Debug: expose the step name so `rancherd retry` can be held per step.
+	instruction.Env = append(instruction.Env, "RANCHERD_STEP="+instruction.Name)
 	p.OneTimeInstructions = append(p.OneTimeInstructions, *instruction)
 	return nil
 }
